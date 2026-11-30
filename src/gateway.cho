@@ -1,4 +1,4 @@
-edition 6;
+edition 9;
 
 import std.io;
 import gateway.deploy;
@@ -33,7 +33,7 @@ fn admin_listening[&n](net: &n Net("")) -> [net_in("")] Listening {
     if deploy.admin_port() == 0 {
         return Listening::Failed(0);
     }
-    return tcp_listen(net, deploy.admin_port(), 16, 0);
+    return tcp_listen_on(net, "127.0.0.1", deploy.admin_port(), 16, 0);
 }
 
 // The TLS listener's `tcp_listen` answer, or a `Failed` for a deployment that has none.
@@ -87,8 +87,10 @@ fn serve[&h, &l, &a, &x, &w, &n, &k, &i](heap: &!h Heap, fs: Fs(""), listener: &
 }
 
 fn main(world: World) -> [] int {
-    let Split { io, ffi, fs, heap, args, net, clock, signals } = split(world);
+    let Split { io, ffi, fs, heap, args, net, clock, signals, exec, tty } = split(world);
     release(ffi);
+    release(exec);
+    release(tty);
     let claim = narrow(signals, "HUP,INT,TERM");
     var show_version = false;
     borrow args as &g in {
