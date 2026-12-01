@@ -155,7 +155,7 @@ fn well_formed_version[&s](src: &s [byte]) -> [] bool {
         return false;
     }
     let v = src[end - 8..end];
-    return int_of(v[0]) == 'H' && int_of(v[1]) == 'T' && int_of(v[2]) == 'T' && int_of(v[3]) == 'P' && int_of(v[4]) == '/' && bytes.is_digit(int_of(v[5])) && int_of(v[6]) == '.' && bytes.is_digit(int_of(v[7]));
+    return bytes.equal(v[0..5], "HTTP/") && bytes.is_digit(int_of(v[5])) && int_of(v[6]) == '.' && bytes.is_digit(int_of(v[7]));
 }
 
 // The rule for a refusal `std.http` made.
