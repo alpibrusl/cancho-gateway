@@ -5,7 +5,7 @@
  "warmup": 3,
  "cells": {
   "C1-oha": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 5997.820739012058,
@@ -509,7 +509,7 @@
      "cpu_load_cpu": null
     }
    ],
-   "lexsys-base": [
+   "cancho-base": [
     {
      "run": 0,
      "rps": 5999.077951577656,
@@ -583,7 +583,7 @@
    ]
   },
   "C1": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 35351.27,
@@ -1087,7 +1087,7 @@
      "marks": []
     }
    ],
-   "lexsys-base": [
+   "cancho-base": [
     {
      "run": 0,
      "rps": 28819.61,
@@ -1161,7 +1161,7 @@
    ]
   },
   "C1b": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 22827.74,
@@ -1665,7 +1665,7 @@
      "marks": []
     }
    ],
-   "lexsys-base": [
+   "cancho-base": [
     {
      "run": 0,
      "rps": 19501.27,
@@ -1739,7 +1739,7 @@
    ]
   },
   "C2": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 34063.33,
@@ -2243,7 +2243,7 @@
      "marks": []
     }
    ],
-   "lexsys-base": [
+   "cancho-base": [
     {
      "run": 0,
      "rps": 26834.65,
@@ -2317,7 +2317,7 @@
    ]
   },
   "C3": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 8729.91,
@@ -2821,7 +2821,7 @@
      "marks": []
     }
    ],
-   "lexsys-base": [
+   "cancho-base": [
     {
      "run": 0,
      "rps": 8002.96,
@@ -2895,7 +2895,7 @@
    ]
   },
   "C4": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 11498.66,
@@ -3399,7 +3399,7 @@
      "marks": []
     }
    ],
-   "lexsys-base": [
+   "cancho-base": [
     {
      "run": 0,
      "rps": 9656.98,
@@ -3473,7 +3473,7 @@
    ]
   },
   "C5": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 624.17,
@@ -3977,7 +3977,7 @@
      "marks": []
     }
    ],
-   "lexsys-base": [
+   "cancho-base": [
     {
      "run": 0,
      "rps": 625.09,
@@ -4052,7 +4052,7 @@
   }
  },
  "memory": {
-  "lexsys": {
+  "cancho": {
    "before_kib": 1928,
    "after_kib": 1928,
    "still_open": 100
@@ -4087,7 +4087,7 @@
    "after_kib": 160144,
    "still_open": 100
   },
-  "lexsys-base": {
+  "cancho-base": {
    "before_kib": 1932,
    "after_kib": 1932,
    "still_open": 100

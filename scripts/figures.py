@@ -23,7 +23,7 @@ STYLE = """<style>
 </style>"""
 
 
-BENCH_ORDER = [("lexsys", "cancho-gateway"), ("nginx", "nginx"), ("haproxy", "HAProxy"), ("envoy", "Envoy"), ("caddy", "Caddy"), ("traefik", "Traefik"), ("kong", "Kong")]
+BENCH_ORDER = [("cancho", "cancho-gateway"), ("nginx", "nginx"), ("haproxy", "HAProxy"), ("envoy", "Envoy"), ("caddy", "Caddy"), ("traefik", "Traefik"), ("kong", "Kong")]
 
 
 def medians(path, cell):
@@ -48,7 +48,7 @@ def bench_svg():
         for i, key in enumerate(sorted(rps, key=lambda k: -rps[k])):
             y = y0 + head - 10 + i * (bar + gap)
             w = max(2.0, width * rps[key] / top)
-            us = key == "lexsys"
+            us = key == "cancho"
             lines.append('<text class="%s" x="%d" y="%d" text-anchor="end">%s</text>' % ("t" if us else "s", x0 - 8, y + 12, names[key]))
             lines.append('<rect class="%s" x="%d" y="%d" width="%.1f" height="%d" rx="2"/>' % ("a" if us else "b", x0, y, w, bar))
             lines.append('<text class="v" x="%.1f" y="%d">%s</text>' % (x0 + w + 6, y + 12, format(round(rps[key]), ",")))
@@ -58,7 +58,7 @@ def bench_svg():
 
 def memory_svg():
     mem = json.loads((RESULTS / "2026-10-07.json").read_text())["memory"]
-    order = [("lexsys", "cancho-gateway"), ("nginx", "nginx"), ("haproxy", "HAProxy"), ("caddy", "Caddy"), ("envoy", "Envoy"), ("traefik", "Traefik"), ("kong", "Kong")]
+    order = [("cancho", "cancho-gateway"), ("nginx", "nginx"), ("haproxy", "HAProxy"), ("caddy", "Caddy"), ("envoy", "Envoy"), ("traefik", "Traefik"), ("kong", "Kong")]
     top = max(mem[k]["after_kib"] for k, _ in order) / 1024
     x0, scale, row = 120, 360, 30
     lines = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 %d" role="img" aria-label="Resident memory with 100 idle connections: cancho-gateway 1.9 MiB, nginx 11.8, HAProxy 14.9, Caddy 33, Envoy 59, Traefik 83, Kong 156.">' % (48 + row * len(order)), STYLE]
@@ -67,14 +67,14 @@ def memory_svg():
         mib = mem[k]["after_kib"] / 1024
         y = 32 + i * row
         w = max(3.0, scale * mib / top)
-        lines.append('<text class="%s" x="0" y="%d">%s</text>' % ("t" if k == "lexsys" else "s", y + 15, name))
-        lines.append('<rect class="%s" x="%d" y="%d" width="%.1f" height="20" rx="3"/>' % ("a" if k == "lexsys" else "b", x0, y, w))
+        lines.append('<text class="%s" x="0" y="%d">%s</text>' % ("t" if k == "cancho" else "s", y + 15, name))
+        lines.append('<rect class="%s" x="%d" y="%d" width="%.1f" height="20" rx="3"/>' % ("a" if k == "cancho" else "b", x0, y, w))
         lines.append('<text class="v" x="%.1f" y="%d">%.1f</text>' % (x0 + w + 8, y + 15, mib))
     lines.append("</svg>")
     return "\n".join(lines) + "\n"
 
 
-NAMES = [("lexsys", "cancho-gateway", True), ("lexsys-base", "cancho-gateway before the syscall change", False), ("nginx", "nginx 1.24", False), ("haproxy", "HAProxy 2.8", False),
+NAMES = [("cancho", "cancho-gateway", True), ("cancho-base", "cancho-gateway before the syscall change", False), ("nginx", "nginx 1.24", False), ("haproxy", "HAProxy 2.8", False),
          ("envoy", "Envoy 1.39", False), ("caddy", "Caddy 2.6", False), ("traefik", "Traefik 3.6", False), ("kong", "Kong 3.9", False)]
 CELL_NAMES = CELLS + [("C5", "100 ms upstream, 64 connections (the ideal is 640 requests/s)")]
 
@@ -103,7 +103,7 @@ def bench_html():
     out.append('<h3 id="memory">C6: resident memory, before and with 100 idle connections</h3>')
     out.append('<div class="fitwrap"><table class="fit num"><thead><tr><th>proxy</th><th>MiB before</th><th>MiB with 100 idle connections</th></tr></thead><tbody>')
     for key, name, us in NAMES:
-        if key == "lexsys-base":
+        if key == "cancho-base":
             continue
         m = data["memory"][key]
         out.append('<tr%s><th>%s</th><td class="n">%.1f</td><td class="n">%.1f</td></tr>' % (' class="us"' if us else "", name, m["before_kib"] / 1024, m["after_kib"] / 1024))

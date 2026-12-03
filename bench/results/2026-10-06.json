@@ -5,7 +5,7 @@
  "warmup": 3,
  "cells": {
   "C1-oha": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 5997.456639098067,
@@ -439,7 +439,7 @@
    ]
   },
   "C1": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 32642.42,
@@ -873,7 +873,7 @@
    ]
   },
   "C1b": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 25323.79,
@@ -1307,7 +1307,7 @@
    ]
   },
   "C2": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 33910.26,
@@ -1741,7 +1741,7 @@
    ]
   },
   "C3": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 10193.97,
@@ -2175,7 +2175,7 @@
    ]
   },
   "C4": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 13726.59,
@@ -2609,7 +2609,7 @@
    ]
   },
   "C5": {
-   "lexsys": [
+   "cancho": [
     {
      "run": 0,
      "rps": 625.04,
@@ -3044,7 +3044,7 @@
   }
  },
  "memory": {
-  "lexsys": {
+  "cancho": {
    "before_kib": 1992,
    "after_kib": 1992,
    "still_open": 100
